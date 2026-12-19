@@ -1,0 +1,336 @@
+# Riskli kelime listesi
+# Biçim: kelime|puan  (puan yoksa 5 sayılır)
+# # ile başlayan satırlar yorumdur, okunmaz.
+# Kelimeler konu ve e-posta metninde küçük harfle aranır.
+
+# Aciliyet ve baskı
+acil|10
+acilen|10
+hemen|5
+derhal|10
+son şans|10
+son dakika|6
+son uyarı|10
+son hatırlatma|8
+süre sınırlı|10
+sınırlı süre|8
+dikkat|5
+önemli|3
+acil işlem|10
+hemen işlem yapın|12
+işlem yapmazsanız|12
+vakit kaybetmeden|10
+24 saat içinde|10
+48 saat içinde|8
+bugün içinde|8
+aksi halde|8
+urgent|10
+immediately|5
+act now|10
+last chance|10
+final warning|10
+final notice|10
+limited time|10
+time sensitive|8
+time-sensitive|8
+within 24 hours|10
+before it's too late|8
+too late|5
+expire|5
+expires today|10
+overdue|8
+
+# Hesap ve güvenlik
+şifre|10
+parola|10
+şifre sıfırlama|8
+şifrenizi sıfırlayın|10
+şifre yenileme|8
+doğrulama|10
+doğrula|10
+doğrulama kodu|8
+güvenlik kodu|8
+tek kullanımlık şifre|12
+tek kullanımlık kod|10
+hesabınız|5
+hesabınızı doğrulayın|12
+hesabınızı doğrula|12
+hesabınız kapatılacak|12
+hesabınız silinecek|12
+hesabınız kilitlendi|12
+hesabınız askıya alınacak|15
+hesabınız çalındı|12
+hesabınız ele geçirildi|15
+hesabınızda olağan dışı|12
+olağan dışı hareket|8
+şüpheli giriş|12
+şüpheli aktivite|10
+yetkisiz giriş|12
+giriş denemesi|8
+askıya|10
+askıya alındı|10
+kapatılacak|10
+giriş yap|5
+güvenlik|5
+uyarı|5
+yeniden etkinleştir|8
+hesabınızı etkinleştirin|8
+kimliğinizi doğrulayın|10
+kimlik fotoğrafı|8
+password|10
+verify|10
+verify your account|12
+verify now|10
+confirm your account|10
+confirm your identity|10
+confirm now|10
+account|5
+account locked|12
+account will be closed|12
+account deletion|8
+account deactivated|8
+suspended|10
+deactivated|8
+security|5
+alert|5
+login|5
+login attempt|8
+sign in|5
+sign-in attempt|8
+confirm|5
+update|5
+reset your password|10
+password reset|8
+verification code|8
+one-time password|10
+one-time code|8
+unusual activity|10
+suspicious login|12
+unauthorized access|12
+
+# Ödül ve tuzak
+ödül|10
+kazandınız|10
+bedava|10
+çekiliş|10
+hediye|5
+hediye kartı|8
+hediye çeki|8
+ücretsiz|4
+tebrikler|8
+müjde|6
+winner|10
+prize|10
+you have won|12
+you've won|12
+lucky winner|12
+cash prize|12
+free|5
+gift|5
+gift card|8
+lottery|10
+claim now|10
+claim your|10
+unclaimed|8
+reward|6
+voucher|6
+100% free|8
+exclusive offer|5
+special offer|5
+
+# Para ve ödeme
+kredi kartı|10
+kart numaranız|12
+cvv|10
+son kullanma tarihi|6
+credit card|10
+card number|10
+ödeme|5
+ödeme bilgilerinizi güncelleyin|12
+ödeme yönteminizi güncelleyin|12
+ödeme linki|10
+payment link|10
+hemen ödeyin|10
+fatura|5
+fatura ödenmedi|10
+ödenmemiş|8
+ödeme yapılmadı|8
+payment declined|10
+payment failed|8
+payment required|8
+immediate payment|10
+urgent payment|10
+outstanding invoice|8
+unpaid invoice|8
+overdue invoice|10
+invoice|5
+payment|5
+para transferi|8
+para gönder|8
+havale|5
+eft ile|6
+eft yap|6
+iban|10
+hesap numarası|8
+account number|8
+bank account|8
+bank|5
+banka|5
+bank details|8
+banking details|8
+bank details changed|12
+hesap bilgileri değişti|12
+yeni iban|12
+new bank details|12
+wire transfer|10
+wire funds|10
+bitcoin|6
+bitcoin cüzdanı|10
+kripto para|6
+kripto|4
+crypto|4
+crypto wallet|8
+wallet address|8
+cüzdanınızı doğrulayın|12
+wallet verification|10
+connect your wallet|10
+seed phrase|12
+seed kelimeleri|12
+kurtarma kelimeleri|10
+airdrop|6
+yatırım fırsatı|8
+investment opportunity|8
+garanti kazanç|10
+guaranteed profit|10
+get rich|10
+hızlı kazanç|10
+forex|5
+tahsilat|5
+icra takibi|12
+vergi borcu|10
+vergi iadesi|8
+trafik cezası|10
+elektrik borcu|8
+doğalgaz borcu|8
+aidat|5
+billing information|8
+update payment|10
+refund|5
+
+# Tıklama ve bağlantı
+tıklayın|10
+tıklayınız|10
+buraya tıklayın|12
+buraya tıkla|12
+hemen tıkla|10
+linke tıkla|10
+linke tıklayın|10
+bağlantıya tıklayın|10
+click here|10
+click below|10
+click the link|10
+click this link|10
+open the link|8
+follow this link|8
+tap here|8
+verify here|8
+qr kodu tarayın|8
+click|5
+linke|4
+linki|4
+
+# Teslimat ve kargo
+teslimat|5
+kargo|5
+kargonuz|6
+kargonuz teslim edilemedi|12
+teslim edilemedi|10
+adres bilgilerinizi güncelleyin|10
+adresinizi güncelleyin|10
+kargo ücreti|10
+gümrük ücreti|10
+customs fee|10
+shipping fee|8
+redelivery|8
+reschedule delivery|8
+delivery failed|10
+failed delivery|10
+paket|3
+paketiniz|4
+paket takip|6
+takip numarası|5
+tracking number|5
+track your package|6
+delivery|5
+package|3
+shipment|4
+
+# İnsan kaynakları ve yönetici taklidi
+bordro|6
+maaş|5
+maaş güncellemesi|8
+payroll|6
+payroll update|10
+salary|5
+salary update|10
+insan kaynakları|4
+human resources|4
+acil ödeme|10
+acil transfer|10
+gizli tut|10
+kimseye söyleme|10
+keep this confidential|10
+do not tell anyone|10
+transfer talimatı|10
+ödeme talimatı|8
+direct deposit|8
+
+# Teknik destek ve ekler
+teknik destek|5
+windows lisans|8
+lisans süreniz|8
+lisansınız sona erdi|10
+bilgisayarınızda virüs|12
+virüs bulaştı|10
+virus detected|10
+your computer is infected|12
+enable macros|10
+makroları etkinleştirin|10
+makroları etkinleştir|10
+enable content|8
+etkinleştirin|5
+şifreli arşiv|8
+password protected archive|8
+ekteki dosyayı açın|10
+ekteki fatura|6
+attached invoice|6
+extract the archive|8
+
+# Cezalar ve tehdit
+ceza|10
+dava aç|10
+dava edilecek|10
+hukuki|10
+hukuki işlem|10
+yasal işlem|10
+legal action|10
+tehdit|10
+savcılık|10
+suç duyurusu|10
+mahkeme|8
+vergi kaçakçılığı|10
+gizlilik ihlali|8
+telif hakkı ihlali|8
+copyright infringement|8
+court case|8
+penalty|10
+lawsuit|10
+
+# Resmi kurum ve onay
+e-devlet|5
+edevlet|5
+sgk|5
+vergi dairesi|8
+ptt|4
+onaylayın|6
+hemen onaylayın|8

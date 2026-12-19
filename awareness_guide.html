@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelkalsavar — phishing awareness test</title>
+<meta name="description" content="A short offline test: learn to recognise phishing email in 10 questions.">
+<meta name="color-scheme" content="light">
+<style>/* Phishing awareness test. Offline. System fonts only; no network requests. */
+
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #10161f;
+  --ink-soft: #46536b;
+  --line: #cfd7e3;
+  --accent: #0b6b62;
+  --accent-ink: #ffffff;
+  --focus: #0b4f8a;
+  --warn-bg: #fff4e5;
+  --warn-line: #b34700;
+  --warn-ink: #6b2a00;
+  --ok-bg: #e8f5ec;
+  --ok-line: #17683a;
+  --ok-ink: #124d2b;
+  --bad-bg: #fdecea;
+  --bad-line: #a42a20;
+  --bad-ink: #7a1c14;
+  --tech-bg: #eef1f7;
+  --tech-line: #3c4a63;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 22, 31, .06), 0 8px 24px rgba(16, 22, 31, .06);
+  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs: 17px;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+html { font-size: var(--fs); }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* High contrast mode */
+body.hc {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --ink: #ffffff;
+  --ink-soft: #f0f0f0;
+  --line: #ffffff;
+  --accent: #ffe14d;
+  --accent-ink: #000000;
+  --focus: #7fd4ff;
+  --warn-bg: #2b1400;
+  --warn-line: #ffb066;
+  --warn-ink: #ffe6cc;
+  --ok-bg: #00230f;
+  --ok-line: #7ef0a0;
+  --ok-ink: #d6ffe4;
+  --bad-bg: #350805;
+  --bad-line: #ff9c91;
+  --bad-ink: #ffd9d4;
+  --tech-bg: #101820;
+  --tech-line: #9fc6ff;
+  --shadow: none;
+}
+body.hc .card, body.hc .mail, body.hc .q { border-width: 2px; }
+
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Skip link */
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--accent); color: var(--accent-ink);
+  padding: .7rem 1rem; border-radius: 8px; font-weight: 700;
+  z-index: 30; text-decoration: none;
+}
+.skip:focus { top: .8rem; }
+
+/* Header */
+.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+}
+.top-in {
+  max-width: 62rem; margin: 0 auto; padding: .7rem 1rem .2rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+}
+.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; }
+.mark {
+  width: 2rem; height: 2rem; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font-weight: 800;
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-name { font-weight: 800; letter-spacing: -.01em; }
+.kicker { font-size: .74rem; color: var(--ink-soft); }
+
+.a11ybar {
+  max-width: 62rem; margin: 0 auto; padding: 0 1rem .55rem;
+  display: flex; gap: .35rem; align-items: center; flex-wrap: wrap;
+}
+.a11y-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-right: .3rem; }
+.toolbtn {
+  font: inherit; font-size: .78rem; font-weight: 600;
+  background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: .3rem .7rem; cursor: pointer; min-height: 2rem;
+}
+.toolbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Layout */
+.wrap { max-width: 62rem; margin: 0 auto; padding: 1.4rem 1rem 3rem; display: block; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.hero { padding: 1.8rem; }
+
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: 1.7rem; margin: .2rem 0 .6rem; }
+h2 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+h3 { font-size: 1rem; margin: .9rem 0 .4rem; }
+p { margin: .55rem 0; }
+
+.eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.lead { font-size: 1.12rem; color: var(--ink); font-weight: 600; margin: .2rem 0 .9rem; }
+.note { color: var(--ink-soft); font-size: .86rem; }
+.hint { color: var(--ink-soft); font-size: .82rem; margin: .3rem 0 0; }
+
+.plain-list { margin: .6rem 0 1rem; padding-left: 1.1rem; }
+.plain-list li { margin: .35rem 0; }
+
+/* Focus */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* Buttons */
+.btn {
+  font: inherit; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink);
+  border: 2px solid var(--accent); border-radius: 10px;
+  padding: .7rem 1.2rem; min-height: 2.9rem;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.secondary { background: var(--surface); color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+
+/* Progress */
+.progress { margin-bottom: 1rem; }
+.progress-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .86rem; font-weight: 700; margin: 0 0 .35rem;
+}
+.bar { height: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+
+/* Email sample */
+.mail {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: .9rem;
+}
+.mail-head { padding: .9rem 1.1rem .7rem; border-bottom: 1px solid var(--line); }
+.mail-subject { margin: 0 0 .3rem; font-size: 1.05rem; }
+.mail-meta { margin: 0; font-size: .82rem; color: var(--ink-soft); word-break: break-word; }
+.mail-body { padding: .9rem 1.1rem 1.1rem; }
+.mail-body > p { margin: 0 0 .6rem; }
+.fakelink {
+  display: block; font-family: var(--mono); font-size: .84rem;
+  color: var(--accent); border-bottom: 1px dashed var(--accent);
+  padding: .2rem 0; word-break: break-word;
+}
+
+/* Question */
+.q {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.1rem; margin-bottom: 1rem;
+}
+.q h2, .q h3 { margin: 0 0 .7rem; font-size: 1.02rem; }
+.answers { display: flex; flex-direction: column; gap: .5rem; }
+.answer {
+  font: inherit; text-align: left; display: flex; align-items: flex-start; gap: .7rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: .7rem .85rem; min-height: 2.9rem; cursor: pointer; width: 100%;
+}
+.answer:hover, .answer:focus-visible { border-color: var(--accent); }
+.answer[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.answer .key {
+  flex: none; width: 1.5rem; height: 1.5rem; border-radius: 6px;
+  display: grid; place-items: center; font-size: .8rem; font-weight: 800;
+  background: var(--bg); border: 1px solid var(--line);
+}
+
+/* Results */
+.score-line { font-size: 1.15rem; font-weight: 700; margin: .4rem 0 .3rem; }
+.score-msg { margin: .2rem 0 1rem; }
+.result-list {
+  list-style: none; margin: 0 0 1rem; padding: 0;
+  display: grid; grid-template-columns: 1fr; gap: .35rem;
+}
+@media (min-width: 38rem) { .result-list { grid-template-columns: 1fr 1fr; gap: .35rem 1.2rem; } }
+.result-list li {
+  display: flex; align-items: baseline; gap: .5rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: .45rem .7rem; font-weight: 600;
+}
+.result-list .num { font-family: var(--mono); color: var(--ink-soft); }
+.result-list .mark { font-weight: 800; font-size: 1.05rem; }
+.result-list .mark.ok { color: var(--ok-line); }
+.result-list .mark.bad { color: var(--bad-line); }
+.result-list .topic { font-weight: 500; }
+
+.review { margin: 1.2rem 0 0; }
+.review-item {
+  border: 1px solid var(--line); border-left-width: 6px;
+  border-radius: 0 10px 10px 0; padding: .85rem 1rem; margin: 0 0 .7rem;
+  background: var(--surface);
+}
+.review-item.is-ok { border-left-color: var(--ok-line); background: var(--ok-bg); color: var(--ok-ink); }
+.review-item.is-bad { border-left-color: var(--bad-line); background: var(--bad-bg); color: var(--bad-ink); }
+.review-item h3 { margin: 0 0 .35rem; font-size: .98rem; }
+.review-item p { margin: .3rem 0; font-size: .9rem; }
+.review-item .your { font-weight: 700; }
+.review-item .why { margin-top: .45rem; border-top: 1px solid var(--line); padding-top: .4rem; }
+.review-item.is-ok .why, .review-item.is-bad .why { border-top-color: currentColor; opacity: .95; }
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--line); background: var(--surface);
+  padding: 1.2rem 1rem 2rem; text-align: center;
+  color: var(--ink-soft); font-size: .8rem;
+}
+.foot p { margin: 0; }
+
+/* Small screens */
+@media (max-width: 34rem) {
+  .card, .hero { padding: 1.15rem; }
+  h1 { font-size: 1.42rem; }
+  .wrap { padding: 1rem .8rem 2.5rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">K</span>
+      <span class="brand-txt">
+        <span class="brand-name">Kelkalsavar</span>
+        <span class="kicker">Phishing awareness test</span>
+      </span>
+    </div>
+  </div>
+  <div class="a11ybar">
+    <span class="a11y-label" id="a11yLabel">View</span>
+    <button type="button" class="toolbtn" id="hcBtn" aria-pressed="false">High contrast</button>
+    <button type="button" class="toolbtn" id="smallBtn" aria-label="Smaller text">A−</button>
+    <button type="button" class="toolbtn" id="bigBtn" aria-label="Bigger text">A+</button>
+    <button type="button" class="toolbtn" id="resetBtn">Reset view</button>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- START -->
+  <section id="screen-start" aria-labelledby="startTitle">
+    <div class="card hero">
+      <p class="eyebrow">Email security awareness</p>
+      <h1 id="startTitle" tabindex="-1">Can you spot a phishing email?</h1>
+      <p class="lead">10 questions. Real-looking emails. Learn the signs that protect your accounts and your money.</p>
+      <p>Each question shows an email or a situation. Read it carefully and pick the best answer. You can change your answer before you continue.</p>
+      <ul class="plain-list">
+        <li>10 questions about recognising malicious email.</li>
+        <li>Wrong answers are not shown during the test. You see all results at the end.</li>
+        <li>At the end you get a list of your 10 answers with ✓ or ✗ and a short lesson for each question.</li>
+      </ul>
+      <p class="actions"><button type="button" class="btn" id="startBtn">Start the test</button></p>
+      <p class="note">This test runs fully offline in your browser. It stores no data and sends nothing.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="hidden" aria-labelledby="questionText">
+    <div class="progress">
+      <p class="progress-head">
+        <span id="progressLabel"></span>
+      </p>
+      <div class="bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barFill"></span></div>
+    </div>
+
+    <article class="mail" id="mailCard" aria-label="Email sample"></article>
+
+    <div class="q">
+      <h2 id="questionText" tabindex="-1"></h2>
+      <p class="hint">Choose one answer. Keys 1, 2 and 3 work too.</p>
+      <div class="answers" id="answers" role="group" aria-labelledby="questionText"></div>
+    </div>
+
+    <p class="actions">
+      <button type="button" class="btn" id="nextBtn" disabled>Next question</button>
+    </p>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="hidden" aria-labelledby="endTitle">
+    <div class="card">
+      <p class="eyebrow">Test complete</p>
+      <h1 id="endTitle" tabindex="-1">Your results</h1>
+      <p class="score-line" id="scoreLine"></p>
+      <p class="score-msg" id="scoreMsg"></p>
+      <h2>Your 10 answers</h2>
+      <ol class="result-list" id="resultList"></ol>
+      <h2>Review and learn</h2>
+      <div class="review" id="review"></div>
+      <p class="actions"><button type="button" class="btn secondary" id="restartBtn">Take the test again</button></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Kelkalsavar · phishing awareness test · offline, no tracking</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Questions. correct = index of the right option in the list below.
+     Options are shown in a different order for each question. */
+  var QUESTIONS = [
+    {
+      topic: "Check the sender's domain",
+      from: "Microsoft Support <security@microsoft-account-verify.com>",
+      subject: "Your account will be locked",
+      body: "Dear customer, we detected unusual sign-in activity. To keep your account, verify your identity within 24 hours.",
+      extra: "https://microsoft-account-verify.com/login",
+      q: "What is the clearest sign that this email is suspicious?",
+      options: [
+        "The sender domain is microsoft-account-verify.com, not microsoft.com.",
+        "Microsoft never sends emails in English.",
+        "The email has no logo."
+      ],
+      correct: 0,
+      why: "Always read the domain after the @ sign. Attackers add words such as 'account-verify' or 'secure' to a brand name. Real Microsoft messages come from microsoft.com. A logo can be copied, so a missing or present logo proves nothing."
+    },
+    {
+      topic: "Urgency and a threat",
+      from: "e-Government Support <support@e-government-security.example>",
+      subject: "Your disability allowance is blocked — confirm within 24 hours",
+      body: "Dear user, your disability allowance is blocked after a system update. To keep the payment, confirm your identity number and bank details within 24 hours. Otherwise the payment will be cancelled.",
+      q: "Why is this email dangerous?",
+      options: [
+        "It uses fear and a 24-hour deadline to make you send identity and bank details.",
+        "It is written in a formal style.",
+        "It was sent during working hours."
+      ],
+      correct: 0,
+      why: "Fear and a short deadline push people to act without thinking. Official services do not ask for your identity number or bank details through an email link. Do not click. Open the official website yourself and check your account there."
+    },
+    {
+      topic: "Look at the real link address",
+      from: "Amazon Gift Team <gifts@amazon-promo.top>",
+      subject: "You have a gift card waiting",
+      body: "You have received a 100 dollar gift card. Confirm your address to receive it today.",
+      extra: "Link text: https://www.amazon.com  |  Real address: http://amaz0n-gift-claim.top/verify",
+      q: "What should you check before you click a link?",
+      options: [
+        "The real destination address, not only the text shown on the screen.",
+        "The colour of the link.",
+        "The time the email was sent."
+      ],
+      correct: 0,
+      why: "The words shown for a link can be different from the address it opens. On a computer, point the mouse at the link to see the real address. On a phone, press and hold the link. Look at the domain, the part just before the first single slash. Here 'amaz0n-gift-claim.top' is not amazon.com."
+    },
+    {
+      topic: "Unexpected attachments",
+      from: "HR Department <hr@company-payroll.org>",
+      subject: "Salary update — open the attached form",
+      body: "Your salary will change next month. Open the attached form and sign in with your work password to accept the new amount.",
+      extra: "Attachment: salary_form.html (2 MB)",
+      q: "What is the safest action?",
+      options: [
+        "Do not open the attachment. Check with HR by phone or a known internal channel, then report the email.",
+        "Open the attachment but close it quickly.",
+        "Forward the attachment to a colleague and ask them to open it first."
+      ],
+      correct: 0,
+      why: "An unexpected attachment from HR is a common attack, especially .exe, .html, .zip or Office files that ask you to enable macros. The email also asks for your password. Real HR does not collect passwords. Confirm with HR through a channel you already know."
+    },
+    {
+      topic: "Never share passwords or one-time codes",
+      from: "IT Helpdesk <it-helpdesk@company-support.com>",
+      subject: "Mail server upgrade — confirm your password",
+      body: "We are upgrading the mail server today. Reply to this email with your password and the 6-digit code you received by text message. Your mailbox will stop if you do not answer.",
+      q: "What should you do?",
+      options: [
+        "Do not share your password or code. Report the email to IT through a known contact.",
+        "Share only the 6-digit code, not the password.",
+        "Share the first four letters of your password so IT can find your account."
+      ],
+      correct: 0,
+      why: "IT staff never ask for your password or a one-time code. Your password and code open your account. If someone has both, they can sign in as you. Send nothing. Tell IT about the email through the service desk number or your usual internal channel."
+    },
+    {
+      topic: "Not every email is phishing",
+      from: "Barcelona Public Library <events@library.example>",
+      subject: "Reading list: registration confirmed for the 12 December seminar",
+      body: "Hello, your place at the seminar 'Accessible digital documents' on 12 December at 18.00 is confirmed. Room: main hall. You can reply to this email with questions.",
+      q: "You registered for this seminar last week. What is the best judgement?",
+      options: [
+        "It is probably safe: you expected it, it asks for nothing private, and it creates no fear or deadline.",
+        "It is phishing because it shows a date and a room.",
+        "It is phishing because the library uses an example domain."
+      ],
+      correct: 0,
+      why: "Phishing emails usually ask for a password, a code, money or personal data, or push you with fear and a deadline. This message only confirms a registration you made. If a message is unexpected, still check the sender and open the organisation's website yourself. A safe-looking email is not a reason to click strange links."
+    },
+    {
+      topic: "A message from a boss or a colleague",
+      from: "Sarah Miller (CEO) <sarah.miller.ceo@gmail.com>",
+      subject: "Quick favour — keep this private",
+      body: "I am in a meeting and cannot talk. I need 5 gift cards for a client event today. Buy them and send me the card codes. Do not tell anyone, this is confidential.",
+      q: "What is the best response?",
+      options: [
+        "Send nothing. Contact Sarah by a phone number you already know and confirm, then report the email.",
+        "Buy the gift cards because the display name says CEO.",
+        "Reply to the email and ask if it is really her."
+      ],
+      correct: 0,
+      why: "The display name is easy to fake. Look at the address: a free Gmail address is not a company address. Secrecy and a duty to act fast are classic signs of a business email scam. If you reply to the email, you answer the attacker. Check by phone or in person."
+    },
+    {
+      topic: "Short links hide the destination",
+      from: "Postal Service <tracking@delivery-info.example>",
+      subject: "Your parcel is held — pay the clearance fee today",
+      body: "We could not deliver your parcel. Pay the clearance fee today to get it delivered. If you do not pay, the parcel will be returned.",
+      extra: "Track and pay: https://bit.ly/3xExample",
+      q: "Which signs make this email suspicious?",
+      options: [
+        "You did not order a parcel, it asks for a small payment under time pressure, and a short link hides the real address.",
+        "The email uses the word 'parcel'.",
+        "The link is blue and underlined."
+      ],
+      correct: 0,
+      why: "Short links such as bit.ly or t.co hide the real domain. Scammers use a small fee and a deadline because people pay quickly. Do not click. If you expect a parcel, open the delivery company's website yourself or use the tracking number from your order."
+    },
+    {
+      topic: "A password reset you did not request",
+      from: "Your Bank <security@yourbank.example>",
+      subject: "Password reset request",
+      body: "We received a request to reset your online banking password. Click the button to confirm or cancel this request. If you did not ask for a reset, click below.",
+      extra: "Button: Update my password",
+      q: "You did not ask for a password reset. What is the safest action?",
+      options: [
+        "Do not click the link. Open your bank's app or type the bank's address yourself. Call the number on your card if you are worried.",
+        "Click the link to cancel the reset.",
+        "Forward the email to friends so they can see it."
+      ],
+      correct: 0,
+      why: "An unexpected reset can be a phishing trap or proof that someone is trying to enter your account. Do not use the link. Check your account through the bank's official app or website, and call the number on your bank card or statement if something looks wrong. Never call a number written in a suspicious email."
+    },
+    {
+      topic: "A receipt for a purchase you made",
+      from: "Harbour Bookshop <orders@harbourbookshop.example>",
+      subject: "Your order #4812 has been delivered",
+      body: "Hello, your order #4812 (2 books, 24.50) was delivered today. This is your receipt. Thank you for shopping with us.",
+      q: "You ordered these books last week and paid by card. Why is this email probably safe?",
+      options: [
+        "You expected it, the address matches the shop, it asks you to do nothing, and no payment or personal data is requested.",
+        "It is safe because it has an order number.",
+        "It is safe because it has no link."
+      ],
+      correct: 0,
+      why: "Order numbers and short subjects can look real in phishing too. The strong signs here are: the message matches something you did, the sender domain matches the shop, and it asks for no password, code, payment or urgent action. Keep checking these points every time."
+    }
+  ];
+
+  var S = { screen: "start", idx: 0, answers: [] };
+
+  function $(id) { return document.getElementById(id); }
+
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  var SCREENS = ["start", "quiz", "result"];
+  var FOCUS = { start: "startTitle", quiz: "questionText", result: "endTitle" };
+
+  function show(screen) {
+    S.screen = screen;
+    SCREENS.forEach(function (s) {
+      var node = $("screen-" + s);
+      if (node) node.classList.toggle("hidden", s !== screen);
+    });
+    window.scrollTo(0, 0);
+    var target = $(FOCUS[screen]);
+    if (target) target.focus();
+  }
+
+  function startTest() {
+    S.idx = 0;
+    S.answers = [];
+    for (var i = 0; i < QUESTIONS.length; i++) S.answers.push(null);
+    renderQuestion();
+    show("quiz");
+  }
+
+  function renderMail(q) {
+    var box = $("mailCard");
+    clear(box);
+    var head = mk("div", "mail-head");
+    head.appendChild(mk("h3", "mail-subject", q.subject));
+    head.appendChild(mk("p", "mail-meta", "From: " + q.from));
+    box.appendChild(head);
+    var body = mk("div", "mail-body");
+    body.appendChild(mk("p", null, q.body));
+    if (q.extra) body.appendChild(mk("p", "fakelink", q.extra));
+    box.appendChild(body);
+  }
+
+  function renderQuestion() {
+    var i = S.idx;
+    var q = QUESTIONS[i];
+    var label = "Question " + (i + 1) + " of " + QUESTIONS.length;
+    $("progressLabel").textContent = label;
+    var pct = Math.round((i / QUESTIONS.length) * 100);
+    $("barFill").style.width = pct + "%";
+    $("progressBar").setAttribute("aria-valuenow", String(pct));
+    $("progressBar").setAttribute("aria-valuetext", label);
+
+    renderMail(q);
+    $("questionText").textContent = q.q;
+
+    var box = $("answers");
+    clear(box);
+    var shift = (i + 1) % q.options.length;
+    var order = [];
+    for (var k = 0; k < q.options.length; k++) order.push((k + shift) % q.options.length);
+
+    order.forEach(function (orig, pos) {
+      var b = mk("button", "answer");
+      b.type = "button";
+      b.appendChild(mk("span", "key", String(pos + 1)));
+      b.appendChild(mk("span", null, q.options[orig]));
+      var chosen = S.answers[i] === orig;
+      b.setAttribute("aria-pressed", chosen ? "true" : "false");
+      b.addEventListener("click", function () { chooseAnswer(i, orig); });
+      box.appendChild(b);
+    });
+
+    $("nextBtn").disabled = S.answers[i] === null;
+    $("nextBtn").textContent = (i + 1 === QUESTIONS.length) ? "Show my results" : "Next question";
+  }
+
+  function chooseAnswer(i, orig) {
+    if (S.screen !== "quiz" || i !== S.idx) return;
+    S.answers[i] = orig;
+    var q = QUESTIONS[i];
+    var shift = (i + 1) % q.options.length;
+    var order = [];
+    for (var k = 0; k < q.options.length; k++) order.push((k + shift) % q.options.length);
+    var btns = $("answers").children;
+    for (var p = 0; p < btns.length; p++) {
+      btns[p].setAttribute("aria-pressed", order[p] === orig ? "true" : "false");
+    }
+    $("nextBtn").disabled = false;
+  }
+
+  function nextStep() {
+    if (S.screen !== "quiz" || S.answers[S.idx] === null) return;
+    if (S.idx + 1 >= QUESTIONS.length) { showResults(); return; }
+    S.idx += 1;
+    renderQuestion();
+    $("questionText").focus();
+  }
+
+  function scoreMessage(score) {
+    if (score === 10) return "Perfect score! You know how to spot a phishing email. Keep using these checks every day.";
+    if (score >= 8) return "Great work! Read the explanations below to cover the last details.";
+    if (score >= 6) return "Good start. Read each explanation below and try the test again later.";
+    return "Keep practising. Read every explanation below; these checks protect your accounts and your money.";
+  }
+
+  function showResults() {
+    var score = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (S.answers[i] === QUESTIONS[i].correct) score += 1;
+    }
+    $("scoreLine").textContent = "You answered " + score + " of " + QUESTIONS.length + " questions correctly.";
+    $("scoreMsg").textContent = scoreMessage(score);
+
+    var list = $("resultList");
+    clear(list);
+    QUESTIONS.forEach(function (q, i) {
+      var ok = S.answers[i] === q.correct;
+      var li = document.createElement("li");
+      li.appendChild(mk("span", "num", (i + 1) + "."));
+      li.appendChild(mk("span", "mark " + (ok ? "ok" : "bad"), ok ? "✓" : "✗"));
+      li.appendChild(mk("span", "topic", q.topic));
+      list.appendChild(li);
+    });
+
+    var review = $("review");
+    clear(review);
+    QUESTIONS.forEach(function (q, i) {
+      var chosen = S.answers[i];
+      var ok = chosen === q.correct;
+      var item = mk("article", "review-item " + (ok ? "is-ok" : "is-bad"));
+      item.appendChild(mk("h3", null, "Question " + (i + 1) + " — " + q.topic));
+      item.appendChild(mk("p", "your",
+        (ok ? "✓ Correct. " : "✗ Wrong. ") + "Your answer: " + q.options[chosen]));
+      if (!ok) item.appendChild(mk("p", "your", "Correct answer: " + q.options[q.correct]));
+      item.appendChild(mk("p", "why", "Remember: " + q.why));
+      review.appendChild(item);
+    });
+
+    show("result");
+  }
+
+  /* View controls */
+  var STEPS = [15, 17, 19, 22];
+  var stepIndex = 1;
+
+  function setFontStep(i) {
+    stepIndex = Math.max(0, Math.min(STEPS.length - 1, i));
+    document.documentElement.style.setProperty("--fs", STEPS[stepIndex] + "px");
+  }
+
+  function init() {
+    $("startBtn").addEventListener("click", startTest);
+    $("nextBtn").addEventListener("click", nextStep);
+    $("restartBtn").addEventListener("click", startTest);
+
+    $("hcBtn").addEventListener("click", function () {
+      var on = document.body.classList.toggle("hc");
+      $("hcBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("bigBtn").addEventListener("click", function () { setFontStep(stepIndex + 1); });
+    $("smallBtn").addEventListener("click", function () { setFontStep(stepIndex - 1); });
+    $("resetBtn").addEventListener("click", function () {
+      document.body.classList.remove("hc");
+      $("hcBtn").setAttribute("aria-pressed", "false");
+      setFontStep(1);
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (S.screen !== "quiz") return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var tag = (ev.target && ev.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (ev.key < "1" || ev.key > "9") return;
+      var i = parseInt(ev.key, 10) - 1;
+      var btns = $("answers").children;
+      if (btns[i]) { ev.preventDefault(); btns[i].click(); }
+    });
+
+    show("start");
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
